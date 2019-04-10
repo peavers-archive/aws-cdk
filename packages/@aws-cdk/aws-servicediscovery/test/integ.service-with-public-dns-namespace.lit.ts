@@ -19,7 +19,7 @@ const service = namespace.createService('Service', {
   }
 });
 
-service.registerIpInstance({
+service.registerIpInstance('IpInstance', {
   ipv4: '***REDACTED-IP***',
   port: 443
 });
