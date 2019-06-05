@@ -28,4 +28,4 @@ service2.registerIpInstance('IpInstance', {
   ipv4: '***REDACTED-IP***',
 });
 
-app.run();
+app.synth();
