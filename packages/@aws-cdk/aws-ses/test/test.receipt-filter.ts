@@ -14,7 +14,7 @@ export = {
     new ReceiptFilter(stack, 'Filter', {
       ip: '***REDACTED-IP***/16',
       receiptFilterName: PhysicalName.of('MyFilter'),
-      policy: ReceiptFilterPolicy.Block
+      policy: ReceiptFilterPolicy.BLOCK
     });
 
     // THEN

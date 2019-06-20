@@ -21,7 +21,7 @@ export = {
           receiptRuleName: PhysicalName.of('SecondRule'),
           recipients: ['***REDACTED-EMAIL***'],
           scanEnabled: true,
-          tlsPolicy: TlsPolicy.Require
+          tlsPolicy: TlsPolicy.REQUIRE
         }
       ]
     });
