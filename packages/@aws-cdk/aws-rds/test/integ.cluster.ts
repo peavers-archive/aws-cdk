@@ -26,7 +26,7 @@ const cluster = new DatabaseCluster(stack, 'Database', {
     password: SecretValue.plainText('***REDACTED***'),
   },
   instanceProps: {
-    instanceType: new ec2.InstanceTypePair(ec2.InstanceClass.BURSTABLE2, ec2.InstanceSize.SMALL),
+    instanceType: ec2.InstanceType.of(ec2.InstanceClass.BURSTABLE2, ec2.InstanceSize.SMALL),
     vpcSubnets: { subnetType: ec2.SubnetType.PUBLIC },
     vpc
   },
