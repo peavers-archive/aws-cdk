@@ -47,7 +47,7 @@ const firstRule = ruleSet.addRule('FirstRule', {
       topic
     })
   ],
-  receiptRuleName: cdk.PhysicalName.of('FirstRule'),
+  receiptRuleName: 'FirstRule',
   recipients: ['***REDACTED-EMAIL***'],
   scanEnabled: true,
   tlsPolicy: ses.TlsPolicy.REQUIRE,
