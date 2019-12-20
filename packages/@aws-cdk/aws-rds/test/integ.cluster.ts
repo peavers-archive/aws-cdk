@@ -25,7 +25,7 @@ const cluster = new DatabaseCluster(stack, 'Database', {
     password: cdk.SecretValue.plainText('***REDACTED***'),
   },
   instanceProps: {
-    instanceType: ec2.InstanceType.of(ec2.InstanceClass.BURSTABLE2, ec2.InstanceSize.SMALL),
+    instanceType: ec2.InstanceType.of(ec2.InstanceClass.BURSTABLE3, ec2.InstanceSize.SMALL),
     vpcSubnets: { subnetType: ec2.SubnetType.PUBLIC },
     vpc
   },
