@@ -108,7 +108,7 @@ export = {
     new route53.ARecord(stack, 'A', {
       zone,
       recordName: 'www',
-      target: route53.AddressRecordTarget.fromIpAddresses('***REDACTED-IP***', '***REDACTED-IP***'),
+      target: route53.RecordTarget.fromIpAddresses('***REDACTED-IP***', '***REDACTED-IP***'),
     });
 
     // THEN
@@ -179,7 +179,7 @@ export = {
     new route53.AaaaRecord(stack, 'AAAA', {
       zone,
       recordName: 'www',
-      target: route53.AddressRecordTarget.fromIpAddresses('2001:0db8:85a3:0000:0000:8a2e:0370:7334'),
+      target: route53.RecordTarget.fromIpAddresses('2001:0db8:85a3:0000:0000:8a2e:0370:7334'),
     });
 
     // THEN
