@@ -20,10 +20,10 @@ test('Can create target groups with lambda targets', () => {
   // THEN
   expect(stack).to(haveResource('AWS::ElasticLoadBalancingV2::TargetGroup', {
     Port: 80,
-    Protocol: "HTTP",
+    Protocol: 'HTTP',
     Targets: [
-      { Id: "***REDACTED-IP***" }
+      { Id: '***REDACTED-IP***' }
     ],
-    TargetType: "ip",
+    TargetType: 'ip',
   }));
 });

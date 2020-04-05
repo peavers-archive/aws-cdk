@@ -20,22 +20,22 @@ const prox = ecs.ProxyConfigurations.appMeshProxyConfiguration({
     proxyIngressPort: 15000,
     proxyEgressPort: 15001,
     appPorts: [9080, 9081],
-    egressIgnoredIPs: ["***REDACTED-IP***", "***REDACTED-IP***"]
+    egressIgnoredIPs: ['***REDACTED-IP***', '***REDACTED-IP***']
   }
 });
 const taskDefinition = new ecs.Ec2TaskDefinition(stack, 'TaskDef', { networkMode: ecs.NetworkMode.AWS_VPC, proxyConfiguration: prox });
 
 taskDefinition.addContainer('web', {
-  image: ecs.ContainerImage.fromRegistry("amazon/amazon-ecs-sample"),
+  image: ecs.ContainerImage.fromRegistry('amazon/amazon-ecs-sample'),
   memoryLimitMiB: 256,
 });
 
 taskDefinition.addContainer('envoy', {
-  image: ecs.ContainerImage.fromRegistry("envoyproxy/envoy"),
+  image: ecs.ContainerImage.fromRegistry('envoyproxy/envoy'),
   memoryLimitMiB: 256,
 });
 
-new ecs.Ec2Service(stack, "Service", {
+new ecs.Ec2Service(stack, 'Service', {
   cluster,
   taskDefinition
 });
