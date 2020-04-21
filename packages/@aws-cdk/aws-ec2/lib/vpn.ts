@@ -111,7 +111,7 @@ export class VpnConnection extends cdk.Resource implements IVpnConnection {
     return new cloudwatch.Metric({
       namespace: 'AWS/VPN',
       metricName,
-      ...props
+      ...props,
     });
   }
 
@@ -164,7 +164,7 @@ export class VpnConnection extends cdk.Resource implements IVpnConnection {
     const customerGateway = new CfnCustomerGateway(this, 'CustomerGateway', {
       bgpAsn,
       ipAddress: props.ip,
-      type
+      type,
     });
 
     this.customerGatewayId = customerGateway.ref;
@@ -207,7 +207,7 @@ export class VpnConnection extends cdk.Resource implements IVpnConnection {
       customerGatewayId: customerGateway.ref,
       staticRoutesOnly: props.staticRoutes ? true : false,
       vpnGatewayId: props.vpc.vpnGatewayId,
-      vpnTunnelOptionsSpecifications: props.tunnelOptions
+      vpnTunnelOptionsSpecifications: props.tunnelOptions,
     });
 
     this.vpnId = vpnConnection.ref;
@@ -216,7 +216,7 @@ export class VpnConnection extends cdk.Resource implements IVpnConnection {
       props.staticRoutes.forEach(route => {
         new CfnVPNConnectionRoute(this, `Route${route.replace(/[^\d]/g, '')}`, {
           destinationCidrBlock: route,
-          vpnConnectionId: this.vpnId
+          vpnConnectionId: this.vpnId,
         });
       });
     }
@@ -230,5 +230,5 @@ export const RESERVED_TUNNEL_INSIDE_CIDR = [
   '***REDACTED-IP***/30',
   '***REDACTED-IP***/30',
   '***REDACTED-IP***/30',
-  '***REDACTED-IP***/30'
+  '***REDACTED-IP***/30',
 ];
