@@ -20,10 +20,15 @@ const prox = ecs.ProxyConfigurations.appMeshProxyConfiguration({
     proxyIngressPort: 15000,
     proxyEgressPort: 15001,
     appPorts: [9080, 9081],
-    egressIgnoredIPs: ['***REDACTED-IP***', '***REDACTED-IP***']
-  }
+    egressIgnoredIPs: ['***REDACTED-IP***', '***REDACTED-IP***'],
+  },
 });
-const taskDefinition = new ecs.Ec2TaskDefinition(stack, 'TaskDef', { networkMode: ecs.NetworkMode.AWS_VPC, proxyConfiguration: prox });
+const taskDefinition = new ecs.Ec2TaskDefinition(stack, 'TaskDef', {
+  networkMode: ecs.NetworkMode.AWS_VPC,
+  proxyConfiguration: prox,
+  ipcMode: ecs.IpcMode.HOST,
+  pidMode: ecs.PidMode.TASK,
+});
 
 taskDefinition.addContainer('web', {
   image: ecs.ContainerImage.fromRegistry('amazon/amazon-ecs-sample'),
@@ -37,7 +42,7 @@ taskDefinition.addContainer('envoy', {
 
 new ecs.Ec2Service(stack, 'Service', {
   cluster,
-  taskDefinition
+  taskDefinition,
 });
 
 app.synth();
