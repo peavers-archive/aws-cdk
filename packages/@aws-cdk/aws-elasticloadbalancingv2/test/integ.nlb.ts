@@ -24,7 +24,7 @@ const group = listener.addTargets('Target', {
   targets: [new elbv2.IpTarget('***REDACTED-IP***')],
 });
 
-group.construct.addDependency(vpc.internetConnectivityEstablished);
+group.node.addDependency(vpc.internetConnectivityEstablished);
 
 // The target's security group must allow being routed by the LB and the clients.
 
