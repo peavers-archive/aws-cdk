@@ -739,7 +739,7 @@ nodeunitShim({
           ],
           Condition: {
             'ForAnyValue:StringEquals': {
-              'ec2:ResourceTag/***REDACTED***': 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+              'ec2:ResourceTag/***REDACTED***': 'b2376b2bda65cb40f83c290dd844c4aa',
             },
           },
         }],
@@ -749,7 +749,7 @@ nodeunitShim({
       Tags: [
         {
           Key: '***REDACTED***',
-          Value: 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+          Value: 'b2376b2bda65cb40f83c290dd844c4aa',
         },
       ],
     }, ResourcePart.Properties));
@@ -758,7 +758,7 @@ nodeunitShim({
         {},
         {
           Key: '***REDACTED***',
-          Value: 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+          Value: 'b2376b2bda65cb40f83c290dd844c4aa',
         },
       ],
     }, ResourcePart.Properties));
@@ -816,7 +816,7 @@ nodeunitShim({
           ],
           Condition: {
             'ForAnyValue:StringEquals': {
-              'ec2:ResourceTag/VolumeGrantAttach-TestSuffix': 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+              'ec2:ResourceTag/VolumeGrantAttach-TestSuffix': 'b2376b2bda65cb40f83c290dd844c4aa',
             },
           },
         }],
@@ -826,7 +826,7 @@ nodeunitShim({
       Tags: [
         {
           Key: 'VolumeGrantAttach-TestSuffix',
-          Value: 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+          Value: 'b2376b2bda65cb40f83c290dd844c4aa',
         },
       ],
     }, ResourcePart.Properties));
@@ -835,11 +835,10 @@ nodeunitShim({
         {},
         {
           Key: 'VolumeGrantAttach-TestSuffix',
-          Value: 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+          Value: 'b2376b2bda65cb40f83c290dd844c4aa',
         },
       ],
     }, ResourcePart.Properties));
-
     test.done();
   },
 
@@ -1051,7 +1050,7 @@ nodeunitShim({
           ],
           Condition: {
             'ForAnyValue:StringEquals': {
-              'ec2:ResourceTag/***REDACTED***': 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+              'ec2:ResourceTag/***REDACTED***': 'b2376b2bda65cb40f83c290dd844c4aa',
             },
           },
         }],
@@ -1061,7 +1060,7 @@ nodeunitShim({
       Tags: [
         {
           Key: '***REDACTED***',
-          Value: 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+          Value: 'b2376b2bda65cb40f83c290dd844c4aa',
         },
       ],
     }, ResourcePart.Properties));
@@ -1070,7 +1069,7 @@ nodeunitShim({
         {},
         {
           Key: '***REDACTED***',
-          Value: 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+          Value: 'b2376b2bda65cb40f83c290dd844c4aa',
         },
       ],
     }, ResourcePart.Properties));
@@ -1128,7 +1127,7 @@ nodeunitShim({
           ],
           Condition: {
             'ForAnyValue:StringEquals': {
-              'ec2:ResourceTag/VolumeGrantDetach-TestSuffix': 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+              'ec2:ResourceTag/VolumeGrantDetach-TestSuffix': 'b2376b2bda65cb40f83c290dd844c4aa',
             },
           },
         }],
@@ -1138,7 +1137,7 @@ nodeunitShim({
       Tags: [
         {
           Key: 'VolumeGrantDetach-TestSuffix',
-          Value: 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+          Value: 'b2376b2bda65cb40f83c290dd844c4aa',
         },
       ],
     }, ResourcePart.Properties));
@@ -1147,11 +1146,10 @@ nodeunitShim({
         {},
         {
           Key: 'VolumeGrantDetach-TestSuffix',
-          Value: 'd9a17c1c9e8ef6866e4dbeef41c741b2',
+          Value: 'b2376b2bda65cb40f83c290dd844c4aa',
         },
       ],
     }, ResourcePart.Properties));
-
     test.done();
   },
 
@@ -1247,47 +1245,6 @@ nodeunitShim({
         encryptionKey: key,
       });
     });
-
-    test.done();
-  },
-
-  'validation availabilityZone'(test: Test) {
-    // GIVEN
-    const stack = new cdk.Stack();
-    const volume = new Volume(stack, 'ForToken', {
-      availabilityZone: 'us-east-1a',
-      size: cdk.Size.gibibytes(8),
-    });
-    let idx: number = 0;
-
-    // THEN
-    test.doesNotThrow(() => {
-      // Should not throw if we provide a token for the AZ
-      new Volume(stack, `Volume${idx++}`, {
-        availabilityZone: volume.volumeId,
-        size: cdk.Size.gibibytes(8),
-      });
-    });
-    test.throws(() => {
-      new Volume(stack, `Volume${idx++}`, {
-        availabilityZone: 'us-east-1',
-      });
-    }, '`availabilityZone` is a region followed by a letter (ex: `us-east-1a`), or a token');
-    test.throws(() => {
-      new Volume(stack, `Volume${idx++}`, {
-        availabilityZone: 'Virginia',
-      });
-    }, '`availabilityZone` is a region followed by a letter (ex: `us-east-1a`), or a token');
-    test.throws(() => {
-      new Volume(stack, `Volume${idx++}`, {
-        availabilityZone: ' us-east-1a', // leading character(s)
-      });
-    }, '`availabilityZone` is a region followed by a letter (ex: `us-east-1a`), or a token');
-    test.throws(() => {
-      new Volume(stack, `Volume${idx++}`, {
-        availabilityZone: 'us-east-1a ', // trailing character(s)
-      });
-    }, '`availabilityZone` is a region followed by a letter (ex: `us-east-1a`), or a token');
 
     test.done();
   },
