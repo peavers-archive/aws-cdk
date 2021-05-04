@@ -59,7 +59,7 @@
     "semver": "^7.3.4",
     "ts-jest": "^26.5.0",
     "typescript": "~3.9.7",
-    "yargs": "^16.2.0",
+    "yargs": "^17.0.1",
     "yarn-cling": "0.0.0"
   },
   "keywords": [
