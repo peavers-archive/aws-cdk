@@ -48,7 +48,7 @@
     "@types/mockery": "^1.4.29",
     "@types/node": "^10.17.51",
     "@types/promptly": "^3.0.1",
-    "@types/semver": "^7.3.4",
+    "@types/semver": "^7.3.8",
     "@types/sinon": "^9.0.10",
     "@types/table": "^5.0.0",
     "@types/uuid": "^8.3.0",
